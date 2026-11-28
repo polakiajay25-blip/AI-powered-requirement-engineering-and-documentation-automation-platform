@@ -1,0 +1,63 @@
+# Usage:
+#   docker compose up --build                     # API + UI, using Ollama on the host
+#   docker compose --profile ollama up --build    # also run Ollama in a container
+# With the ollama profile, set DOCUAI_LLM__BASE_URL=http://ollama:11434 in .env and pull a model:
+#   docker compose exec ollama ollama pull llama3.2
+
+x-docuai-common: &docuai-common
+  build: .
+  image: docuai-platform:latest
+  restart: unless-stopped
+  env_file:
+    - path: .env
+      required: false
+  environment:
+    DOCUAI_LLM__BASE_URL: ${DOCUAI_LLM__BASE_URL:-http://host.docker.internal:11434}
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+  volumes:
+    - docuai-data:/app/data
+    - docuai-logs:/app/logs
+    - ./documents:/app/documents:ro
+    - ./config:/app/config:ro
+
+services:
+  api:
+    <<: *docuai-common
+    command: ["docuai", "serve"]
+    ports:
+      - "${DOCUAI_API__PORT:-8000}:8000"
+
+  ui:
+    <<: *docuai-common
+    command:
+      - streamlit
+      - run
+      - streamlit_app.py
+      - --server.address=0.0.0.0
+      - --server.port=8501
+      - --server.headless=true
+      - --browser.gatherUsageStats=false
+    ports:
+      - "${DOCUAI_UI_PORT:-8501}:8501"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+
+  ollama:
+    # Pin to a specific release tag in production via OLLAMA_IMAGE.
+    image: ${OLLAMA_IMAGE:-ollama/ollama:latest}
+    profiles: ["ollama"]
+    restart: unless-stopped
+    volumes:
+      - ollama-models:/root/.ollama
+    ports:
+      - "11434:11434"
+
+volumes:
+  docuai-data:
+  docuai-logs:
+  ollama-models:

@@ -1,0 +1,73 @@
+/* DocuAI Streamlit theme. Loaded by docuai.ui.components.inject_global_styles(). */
+:root {
+  --docuai-bg: #060B13;
+  --docuai-surface: #090F1C;
+  --docuai-surface-alt: #0D1527;
+  --docuai-sidebar: #090E17;
+  --docuai-border: #141F35;
+  --docuai-text: #F1F5F9;
+  --docuai-text-strong: #FFFFFF;
+  --docuai-muted: #94A3B8;
+  --docuai-accent: #00D2FF;
+  --docuai-link: #38BDF8;
+  --docuai-primary: #2563EB;
+  --docuai-primary-hover: #1D4ED8;
+  --docuai-success: #10B981;
+  --docuai-danger: #F87171;
+  --docuai-blue: #3B82F6;
+  --docuai-violet: #8B5CF6;
+  --docuai-orange: #F97316;
+}
+
+.stApp { background-color: var(--docuai-bg) !important; color: var(--docuai-text) !important; }
+.main .block-container { padding-top: 1.5rem !important; padding-bottom: 2rem !important; }
+[data-testid="stSidebar"] { background-color: var(--docuai-sidebar) !important; border-right: 1px solid var(--docuai-border) !important; }
+
+/* Sidebar brand */
+.sidebar-logo-container { display: flex; align-items: center; gap: 12px; padding: 5px 8px; margin-bottom: 15px; }
+.sidebar-custom-logo { width: 42px; height: 42px; border-radius: 8px; object-fit: cover; background-color: #FFFFFF; }
+.sidebar-logo-glyph { font-size: 32px; line-height: 1; }
+.sidebar-brand-text { font-size: 30px; font-weight: 800; letter-spacing: 0.5px; color: var(--docuai-text-strong); line-height: 1; }
+.sidebar-brand-text span { color: var(--docuai-accent); font-size: 14px; margin-left: 4px; }
+
+/* Sidebar status card */
+.status-card { background: var(--docuai-surface); border: 1px solid var(--docuai-border); padding: 16px; border-radius: 10px; text-align: center; margin-top: 16px; }
+.status-card-title { font-size: 14px; font-weight: 600; color: var(--docuai-text-strong); }
+.status-card-desc { font-size: 12px; color: var(--docuai-muted); margin: 6px 0 12px 0; }
+.status-badge { font-size: 12px; padding: 6px; border-radius: 20px; border: 1px solid; }
+.status-badge.online { background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.35); color: var(--docuai-success); }
+.status-badge.offline { background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.35); color: var(--docuai-danger); }
+
+/* Hero */
+.hero-container { background: linear-gradient(135deg, #102A83 0%, #0B194F 50%, #0384C7 100%); padding: 32px; border-radius: 12px; border: 1px solid #1A2E5A; margin-bottom: 24px; }
+.hero-container h1 { color: var(--docuai-text-strong) !important; font-size: 32px !important; font-weight: 700 !important; margin-bottom: 6px !important; }
+.hero-container p { color: #CBD5E1 !important; font-size: 15px !important; }
+.check-tags { display: flex; gap: 15px; flex-wrap: wrap; margin-top: 14px; }
+.check-item { font-size: 13px; color: var(--docuai-link); }
+
+/* KPI cards */
+.kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.kpi-card { background: var(--docuai-surface-alt); border: 1px solid #16223F; border-radius: 10px; padding: 18px 20px; display: flex; align-items: center; gap: 14px; }
+.kpi-icon-circle { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.kpi-blue { background: rgba(37, 99, 235, 0.15); color: var(--docuai-blue); }
+.kpi-green { background: rgba(16, 185, 129, 0.15); color: var(--docuai-success); }
+.kpi-violet { background: rgba(139, 92, 246, 0.15); color: var(--docuai-violet); }
+.kpi-orange { background: rgba(249, 115, 22, 0.15); color: var(--docuai-orange); }
+.kpi-title { font-size: 12px; color: var(--docuai-muted); text-transform: uppercase; }
+.kpi-value { font-size: 26px; font-weight: 700; color: var(--docuai-text-strong); }
+
+/* Panels */
+.panel-box { background: var(--docuai-surface); border: 1px solid var(--docuai-border); border-radius: 12px; padding: 20px; margin-bottom: 18px; }
+.panel-header { font-size: 16px; font-weight: 600; color: var(--docuai-text-strong); }
+.panel-subheader { font-size: 12px; color: var(--docuai-muted); margin-bottom: 14px; }
+
+/* Workflow stepper */
+.flow-wrapper { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: 20px 5px; }
+.flow-node { text-align: center; flex: 1; min-width: 70px; }
+.flow-circle { width: 42px; height: 42px; border-radius: 50%; margin: 0 auto 8px auto; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+.flow-label { font-size: 12px; font-weight: 600; color: var(--docuai-text-strong); }
+.flow-desc { font-size: 11px; color: var(--docuai-muted); }
+
+/* Buttons */
+div.stButton > button { background: var(--docuai-primary) !important; color: #FFFFFF !important; border: none !important; border-radius: 6px !important; font-weight: 600 !important; }
+div.stButton > button:hover { background: var(--docuai-primary-hover) !important; }

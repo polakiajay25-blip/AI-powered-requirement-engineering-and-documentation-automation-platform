@@ -1,0 +1,288 @@
+# ==============================================================================
+# DocuAI Master Configuration
+# All runtime behavior, paths, model parameters, validation rules, and UI labels
+# are centralized here and can be overridden via DOCUAI_* environment variables.
+# ==============================================================================
+
+app:
+  name: "DocuAI"
+  full_name: "DocuAI Platform"
+  tagline: "Transform your ideas into comprehensive documentation using AI — Requirements to Reality"
+  page_title: "DocuAI - Requirements to Reality"
+  page_icon: "🤖"
+  layout: "wide"
+  logo_path: "assets/projectlogo.png"
+
+llm:
+  provider: "ollama"
+  model: "llama3.2"
+  base_url: "http://localhost:11434"
+  temperature: 0.2
+  top_k: 10
+  top_p: 0.95
+  num_predict: 2500
+  num_ctx: 8192
+  repeat_penalty: 1.05
+  keep_alive: "5m"
+  timeout_seconds: 900
+  health_timeout_seconds: 3
+  max_retries: 2
+  retry_backoff_seconds: 1.5
+
+rag:
+  enabled: true
+  documents_dir: "documents"
+  vector_store_dir: "data/faiss_db"
+  embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+  chunk_size: 500
+  chunk_overlap: 100
+  top_k: 4
+  auto_build_index: true
+  allow_dangerous_deserialization: true
+  supported_extensions:
+    - ".txt"
+    - ".md"
+    - ".pdf"
+
+database:
+  path: "data/projects.db"
+  connect_timeout_seconds: 30.0
+  journal_mode: "WAL"
+
+api:
+  title: "DocuAI Requirement Engineering API"
+  description: "Enterprise REST API for automated business analysis, requirements engineering, SRS documentation, architecture design, and QA test generation."
+  prefix: "/api/v1"
+  host: "0.0.0.0"
+  port: 8000
+  workers: 1
+  # Restrict to known front-end origins in production, e.g. ["https://docuai.example.com"].
+  cors_origins:
+    - "*"
+  cors_allow_credentials: false
+  default_page_size: 25
+  max_page_size: 100
+
+# Display titles/icons for each generated artifact (used by UI tabs, exports, and CLI).
+artifacts:
+  analysis:
+    title: "Business Analysis"
+    icon: "📊"
+  requirements:
+    title: "Requirements Engineering"
+    icon: "📋"
+  srs:
+    title: "Software Requirements Specification (SRS)"
+    icon: "📄"
+  architecture:
+    title: "System Architecture"
+    icon: "🏗️"
+  tests:
+    title: "Quality Assurance Test Cases"
+    icon: "🧪"
+
+export:
+  report_title: "DocuAI Requirement Engineering & Architecture Report"
+  filename_prefix: "docuai_report"
+  empty_section_text: "No content generated."
+  pdf_page_margin_points: 48
+  pdf_title_font_size: 18
+  pdf_heading_font_size: 13
+  pdf_body_font_size: 10
+  pdf_leading: 14
+
+logging:
+  level: "INFO"
+  # Emit one JSON object per line (recommended for log aggregation in production).
+  json_format: false
+  format: "%(asctime)s | %(levelname)s | %(name)s | %(message)s"
+  file_path: "logs/docuai.log"
+  max_bytes: 5242880
+  backup_count: 3
+
+validation:
+  min_length: 10
+  max_length: 15000
+  empty_input_message: "Please enter a valid software project idea."
+  too_short_message: "Please provide a slightly more detailed software project description."
+  too_long_message: "Project description exceeds the maximum allowed length."
+  no_answer_message: "I can't generate output for this request. Please provide a software project idea or requirement that can be analyzed by DocuAI."
+  negative_phrases:
+    - "tell me about yourself"
+    - "who are you"
+    - "what can you do"
+    - "introduce yourself"
+    - "what is your name"
+    - "how are you"
+    - "favorite"
+    - "hobby"
+  project_keywords:
+    - "project"
+    - "system"
+    - "application"
+    - "app"
+    - "website"
+    - "software"
+    - "platform"
+    - "product"
+    - "requirements"
+    - "requirement"
+    - "feature"
+    - "user story"
+    - "user stories"
+    - "module"
+    - "service"
+    - "solution"
+    - "tool"
+    - "dashboard"
+    - "ecommerce"
+    - "management"
+    - "crm"
+    - "erp"
+    - "inventory"
+    - "booking"
+    - "delivery"
+    - "payment"
+    - "reservation"
+    - "chatbot"
+    - "assistant"
+    - "portal"
+    - "system design"
+    - "workflow"
+    - "business"
+    - "database"
+    - "api"
+    - "web application"
+    - "mobile application"
+    - "analytics"
+    - "automation"
+    - "hospital"
+    - "banking"
+    - "pharmacy"
+    - "library"
+    - "saas"
+
+diagrams:
+  max_actors: 4
+  max_use_cases: 6
+  max_entities: 7
+  label_max_length: 42
+  fallback_actors:
+    - "Primary User"
+    - "Administrator"
+  fallback_entities:
+    - "User"
+    - "Project"
+    - "AuditLog"
+  theme:
+    background: "#090F1C"
+    font_name: "Helvetica"
+    font_color: "#FFFFFF"
+    node_fill: "#131F35"
+    edge_color: "#475569"
+    pipeline_node: "#6366F1"
+    actor_node: "#3B82F6"
+    use_case_node: "#10B981"
+    entity_node: "#2563EB"
+    entity_edge: "#38BDF8"
+    rag_node: "#10B981"
+    llm_node: "#F59E0B"
+    db_node: "#3B82F6"
+
+ui:
+  input_height: 125
+  health_cache_ttl_seconds: 15
+  recent_projects_limit: 25
+  history_page_size: 50
+  title_max_length: 80
+  step_labels:
+    analyst: "Analyst Agent"
+    requirement: "Requirement Agent"
+    documentation: "Documentation Agent"
+    architecture: "Architecture Agent"
+    qa: "QA Agent"
+    persistence: "Database Persistence"
+  input_placeholder: "Example: Develop an AI-Powered Customer Support Center for an e-commerce platform with ticket triage, RAG knowledge search, and SLA dashboards..."
+  hero_highlights:
+    - "Business Analysis"
+    - "Requirements Engineering"
+    - "SRS Documentation"
+    - "Architecture Design"
+    - "Test Case Generation"
+  sidebar_status:
+    title: "AI Pipeline Ready"
+    description: "Multi-agent orchestration transforms project ideas into complete engineering documentation."
+    online_badge: "Ollama Connected"
+    offline_badge: "Ollama Offline"
+  # The first entry is the landing page. IDs must match the UI page registry:
+  # dashboard, history, templates, analytics, settings, help.
+  navigation:
+    - id: "dashboard"
+      label: "Dashboard"
+      icon: "🏠"
+    - id: "history"
+      label: "Project History"
+      icon: "🕒"
+    - id: "templates"
+      label: "Templates"
+      icon: "🗂️"
+    - id: "analytics"
+      label: "Analytics"
+      icon: "📊"
+    - id: "settings"
+      label: "Settings"
+      icon: "⚙️"
+    - id: "help"
+      label: "Help & Support"
+      icon: "❓"
+  workflow_steps:
+    - label: "Idea"
+      desc: "Project Input"
+      icon: "💡"
+      color: "#A855F7"
+      bg: "rgba(168, 85, 247, 0.15)"
+    - label: "Analyst"
+      desc: "Business Scope"
+      icon: "🤖"
+      color: "#10B981"
+      bg: "rgba(16, 185, 129, 0.15)"
+    - label: "Requirement"
+      desc: "FR / NFR / RAG"
+      icon: "📋"
+      color: "#3B82F6"
+      bg: "rgba(59, 130, 246, 0.15)"
+    - label: "SRS Agent"
+      desc: "IEEE Spec"
+      icon: "📄"
+      color: "#8B5CF6"
+      bg: "rgba(139, 92, 246, 0.15)"
+    - label: "Architecture"
+      desc: "System Design"
+      icon: "🕸️"
+      color: "#F97316"
+      bg: "rgba(249, 115, 22, 0.15)"
+    - label: "QA Agent"
+      desc: "Test Suite"
+      icon: "🛡️"
+      color: "#0EA5E9"
+      bg: "rgba(14, 165, 233, 0.15)"
+  templates:
+    - name: "E-Commerce Order & Inventory Platform"
+      category: "Retail & Commerce"
+      description: "Build a scalable multi-vendor e-commerce platform with product catalog search, shopping cart, payment gateway integration, order tracking, inventory alerts, and vendor analytics."
+    - name: "Hospital Management & Electronic Health Records"
+      category: "Healthcare"
+      description: "Design a HIPAA-ready hospital management system supporting patient registration, doctor scheduling, digital prescriptions, lab reports, billing, and role-based access control."
+    - name: "Digital Banking & Fraud Detection Portal"
+      category: "FinTech"
+      description: "Create an online banking application with account management, instant fund transfers, transaction history, MFA security, audit logs, and real-time anomaly alerting."
+    - name: "AI Customer Support & Ticketing SaaS"
+      category: "Enterprise SaaS"
+      description: "Develop an AI-assisted customer support portal with automated ticket triage, SLA tracking, knowledge-base RAG search, live escalation, and executive reporting."
+  help_topics:
+    - title: "Getting Started"
+      body: "Ensure Ollama is running locally (or configure DOCUAI_LLM__BASE_URL for a remote server) with your configured model pulled, then enter a software project idea on the Dashboard."
+    - title: "Customizing Behavior Without Editing Code"
+      body: "Edit config/settings.yaml to change models, timeouts, RAG chunking, database path, UI labels, or validation keywords. Edit config/prompts.yaml to customize agent output formats."
+    - title: "Running the REST API"
+      body: "Start the FastAPI backend with `docuai serve` (or `uvicorn docuai.api.app:create_app --factory`) and visit `/docs` for interactive OpenAPI documentation."
