@@ -1,0 +1,11 @@
+# Normalize line endings in the repository; check out with LF everywhere so
+# shell scripts, Dockerfiles, and YAML behave identically on every OS.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.pdf binary
+*.docx binary
+*.db binary
+*.faiss binary
+*.pkl binary
